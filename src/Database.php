@@ -72,6 +72,11 @@ final class Database
     public function insert(string $table, array $data): int
     {
         $columns = array_keys($data);
+        foreach (array_merge([$table], $columns) as $identifier) {
+            if (!is_string($identifier) || !preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $identifier)) {
+                throw new \InvalidArgumentException("Invalid identifier: {$identifier}");
+            }
+        }
         $sql = sprintf(
             'INSERT INTO %s (%s) VALUES (%s)',
             $table,
