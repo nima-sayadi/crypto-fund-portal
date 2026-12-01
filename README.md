@@ -1,6 +1,6 @@
 # crypto-fund-portal
 
-A crypto investment fund platform written in plain PHP, without any framework. I wrote it in 2022 as one of my earliest projects, and it ran in production at the time. I have since upgraded many parts of it and restructured it for production use today (see [What changed since 2022](#what-changed-since-2022)).
+A crypto investment fund platform written in plain PHP, without any framework. I wrote it in 2022 as one of my earliest projects, and it ran in production at the time. Today (1. Dec 2026), I upgraded many parts of it and restructured it for production use (see [What changed since 2022](#what-changed-since-2022)).
 
 The source code is published with the permission of its owner, the employer it was originally built for.
 
