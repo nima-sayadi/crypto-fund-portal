@@ -1,0 +1,124 @@
+/*
+ * Application styles on top of the theme (style.css / colors.css).
+ * Replaces the <style> blocks that used to be repeated inside individual pages.
+ */
+
+/* ---------- Utilities ---------- */
+.ltr { direction: ltr; unicode-bidi: embed; }
+.break-all { word-break: break-all; }
+.font-weight-bold { font-weight: bold; }
+::placeholder { opacity: .5 !important; }
+
+/* ---------- Layout ---------- */
+.page-content-full { margin-right: 0 !important; }
+
+.logout-form { margin: 0; }
+.logout-form button {
+    background: none;
+    border: 0;
+    width: 100%;
+    text-align: right;
+    color: inherit;
+    padding: 10px 20px;
+}
+.dropdown-user .logout-form button { padding: 3px 20px; }
+
+.notifications-dropdown-body { max-height: 300px; overflow-y: auto; }
+
+/* ---------- Fund cards ("pricing tables") ---------- */
+.pricing-table {
+    border: 1px solid #dbdbdb;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .14);
+    border-radius: 10px;
+    text-align: center;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+.pricing-table-header .heading {
+    background-color: #13a2a6;
+    color: #fff;
+    display: block;
+    padding: 15px 10px;
+    transition: .4s ease-in-out;
+}
+.pricing-table:hover .heading { background-color: #419e00; }
+.pricing-table-header h1,
+.pricing-table-header h3 { font-weight: bold; margin: 0; color: #fff; }
+.pricing-content ul { list-style: none; padding: 0; margin: 0; }
+.pricing-content ul li {
+    border-top: 1px solid #dbdbdb;
+    padding: 10px 0;
+    background-color: #f5ffff;
+}
+.pricing-content ul li:nth-child(odd) { background-color: #fff; }
+.pricing-content ul li:last-child { border-bottom: 1px solid #dbdbdb; }
+.pricing-table-actions { padding: 20px 0; }
+.pricing-btn {
+    background: #13a2a6;
+    border: 0;
+    border-radius: 5px;
+    color: #fff;
+    width: 80%;
+    padding: 10px 5px;
+    margin: 0 auto;
+    font-weight: bold;
+    transition: .3s ease;
+}
+.pricing-btn:hover,
+.pricing-btn:focus { background: #419e00; color: #fff; }
+.pricing-btn-buy { background: #1a5d2b; }
+.pricing-btn-secondary { background: #368279; }
+.pricing-btn.disabled { background: #999; }
+.fund-meta { margin: 0 20px; }
+.fund-description { text-align: justify; padding: 10px 20px; margin: 0; }
+
+/* ---------- Profile completion ring ---------- */
+.profile-ring {
+    --percent: 0;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: conic-gradient(#13a2a6 calc(var(--percent) * 1%), #e3e3e3 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.profile-ring-inner {
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+body.dark .profile-ring-inner { background: #2b2f3a; }
+.profile-percent { font-size: 64px; font-weight: bold; line-height: 1; }
+.profile-percent-label { font-size: 16px; }
+
+/* ---------- Charts ---------- */
+.nav-chart { min-height: 420px; }
+
+/* ---------- Order details ---------- */
+.order-details dt { font-weight: bold; margin-top: 12px; }
+.order-details dd { margin: 4px 0 0; }
+
+/* ---------- Forms ---------- */
+/* The theme hides file inputs inside .form-group behind a custom widget; use the
+   native, visible control instead so it cannot cover (and capture clicks on) the page. */
+.form-group input[type=file].form-control {
+    position: static;
+    opacity: 1;
+    width: 100%;
+    height: auto;
+    z-index: auto;
+}
+
+.fund-picker label { margin: 0 10px; font-weight: bold; }
+.profile-answer { line-height: 2; }
+
+@media (max-width: 1023px) {
+    .fund-picker { flex-direction: column; align-items: flex-start; }
+    .profile-percent { font-size: 48px; }
+}
